@@ -1,0 +1,85 @@
+name: Verify portfolio delivery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-portfolio-delivery.yml']
+permissions: {}
+concurrency:
+  group: portfolio-buffer
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'Mr-cyro/professional-portfolio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read-only verification of approved LinkedIn post
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          COMMIT_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, time, urllib.request, urllib.error, urllib.parse
+          def stop(message):
+              print(message)
+              sys.exit(1)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          key=os.environ.get("BUFFER_API_KEY","")
+          sha=os.environ.get("COMMIT_SHA","")
+          if not key or not re.fullmatch(r"[a-f0-9]{40}",sha):
+              stop("Missing key or invalid commit.")
+          try:
+              with opener.open("https://raw.githubusercontent.com/Mr-cyro/professional-portfolio/"+sha+"/publishing/release.json",timeout=10) as r:
+                  message=json.loads(r.read(16384))["text"]
+          except Exception:
+              stop("Unable to read approved release.")
+          def gql(query, variables=None):
+              req=urllib.request.Request("https://api.buffer.com",data=json.dumps({"query":query,"variables":variables or {}}).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"},method="POST")
+              try:
+                  with opener.open(req,timeout=15) as r:
+                      data=json.load(r)
+              except Exception:
+                  stop("Buffer read failed.")
+              if data.get("errors") or not isinstance(data.get("data"),dict):
+                  stop("Buffer rejected read query.")
+              return data["data"]
+          try:
+              orgs=gql("query { account { organizations { id } } }")["account"]["organizations"]
+              if len(orgs)!=1: stop("Ambiguous organization.")
+              org=orgs[0]["id"]
+              channels=gql("""query Channels($org: OrganizationId!) { channels(input:{organizationId:$org}) { id service type isDisconnected isLocked } }""",{"org":org})["channels"]
+              targets=[c for c in channels if c["service"]=="linkedin" and c["type"]=="profile" and not c["isDisconnected"] and not c["isLocked"]]
+              if len(targets)!=1: stop("Ambiguous LinkedIn profile.")
+              for attempt in range(5):
+                  after=None
+                  matches=[]
+                  for _ in range(5):
+                      page=gql("""query Existing($org: OrganizationId!, $channel: ChannelId!, $after: String) { posts(first:100,after:$after,input:{organizationId:$org,filter:{channelIds:[$channel]}}) { edges { node { text status externalLink assets { id mimeType } } } pageInfo { hasNextPage endCursor } } }""",{"org":org,"channel":targets[0]["id"],"after":after})["posts"]
+                      matches.extend(e["node"] for e in page["edges"] if e["node"]["text"]==message)
+                      if not page["pageInfo"]["hasNextPage"]: break
+                      after=page["pageInfo"]["endCursor"]
+                      if not after: stop("Invalid cursor.")
+                  else: stop("Search limit exceeded.")
+                  if len(matches)!=1: stop("Matching post absent or ambiguous.")
+                  post=matches[0]
+                  status=post.get("status","unknown")
+                  if status=="sent":
+                      url=post.get("externalLink") or ""
+                      u=urllib.parse.urlparse(url)
+                      if u.scheme!="https" or u.hostname not in ("linkedin.com","www.linkedin.com") or len(post.get("assets") or [])!=2:
+                          stop("Sent status found; URL or image count not confirmed.")
+                      print("PASS: LinkedIn sent status verified with two image assets.")
+                      print("Public post: "+url)
+                      sys.exit(0)
+                  print("Delivery status: "+str(status) if status in ("draft","buffer","error","failed","scheduled","pending","processing","sending") else "Delivery status not yet confirmed.")
+                  if status in ("error","failed","draft"): break
+                  if attempt<4: time.sleep(8)
+              stop("Sent status not confirmed; do not submit again.")
+          except (KeyError,TypeError,ValueError):
+              stop("Unexpected response; no publication attempted.")
+          PY
