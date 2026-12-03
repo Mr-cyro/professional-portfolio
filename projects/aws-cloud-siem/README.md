@@ -91,4 +91,4 @@ The offline detector and tests were executed against synthetic data. The archite
 
 ---
 
-Portfolio owner: Curtis Mayes · AI-assisted reference material
+Portfolio owner: Curtis Mayes
