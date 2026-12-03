@@ -1,0 +1,9 @@
+{
+  "text": "What is a SIEM, and why does it matter in the cloud?\n\nA Security Information and Event Management (SIEM) solution brings security events together so analysts can search activity, identify suspicious patterns, and decide what needs investigation.\n\nThink of a failed sign-in. On its own, it may be a typo. Several failures in a short period, or a root account sign-in without multi-factor authentication, deserve a closer look.\n\nIn this AWS reference architecture:\n\n• CloudTrail and VPC Flow Logs provide audit and network visibility.\n• S3 retains the original logs, while SQS buffers object notifications.\n• Lambda processes the records and OpenSearch supports search and security analytics.\n• SNS delivers alerts, CloudWatch monitors the pipeline, and IAM controls access throughout.\n\nThe accompanying Python prototype demonstrates three detection rules using eight synthetic CloudTrail events. It identified three findings and passed eight tests without deploying AWS resources.\n\nOne design choice worth highlighting: keep the original logs separate from the search index. That makes it possible to rebuild the index without losing historical evidence.\n\nThe GitHub project includes the reference architecture, detection logic, sample events, test results, IAM considerations, and a cloud implementation roadmap.\n\nExplore the project: https://github.com/Mr-cyro/professional-portfolio/blob/main/projects/aws-cloud-siem/README.md\n\n#AWS #CloudSecurity #SIEM #DetectionEngineering",
+  "images": [
+    "https://raw.githubusercontent.com/Mr-cyro/professional-portfolio/c8d620d09794077b2fc6c18f8028bf760293afb9/projects/aws-cloud-siem/architecture/aws-siem.png",
+    "https://raw.githubusercontent.com/Mr-cyro/professional-portfolio/c8d620d09794077b2fc6c18f8028bf760293afb9/projects/aws-cloud-siem/evidence/detection-overview.png"
+  ],
+  "approved": "PUBLISH_APPROVED_PORTFOLIO_POST",
+  "project_path": "projects/aws-cloud-siem/README.md"
+}
