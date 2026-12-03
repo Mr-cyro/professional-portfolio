@@ -46,6 +46,10 @@ python src/detect.py examples/cloudtrail.json
 
 The first command checks rule behavior. The second reads eight synthetic audit events and emits structured findings. The dataset uses documentation-only IP addresses and placeholder account identifiers.
 
+![Detection overview](evidence/detection-overview.svg)
+
+*Figure 2. Detection overview from the synthetic CloudTrail dataset.*
+
 The prototype found three suspicious patterns; eight local tests passed. A finding is a signal to investigate, not proof of compromise. See [test summary](evidence/tests.txt) and [findings JSON](evidence/findings.json).
 
 ## Investigating a finding
