@@ -1,0 +1,55 @@
+name: Render SIEM release assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/render-siem-assets.yml']
+permissions:
+  contents: write
+concurrency:
+  group: siem-render-once
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.repository == 'Mr-cyro/professional-portfolio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact approved source and render PNG exports
+        env:
+          EXPECTED: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch main https://github.com/Mr-cyro/professional-portfolio.git work
+          cd work
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          cd projects/aws-cloud-siem
+          python3 -m unittest discover -s tests -v
+          if ! command -v rsvg-convert >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq librsvg2-bin
+          fi
+          rsvg-convert -w 1650 architecture/aws-siem.svg -o architecture/aws-siem.png
+          rsvg-convert -w 1500 evidence/detection-overview.svg -o evidence/detection-overview.png
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ["architecture/aws-siem.png", "evidence/detection-overview.png"]:
+              p = Path(name)
+              assert p.read_bytes().startswith(b"\x89PNG\r\n\x1a\n") and p.stat().st_size > 10000
+          print("PASS: both PNG exports rendered.")
+          PY
+      - name: Commit only approved image exports
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd work
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- projects/aws-cloud-siem/architecture/aws-siem.png projects/aws-cloud-siem/evidence/detection-overview.png
+          git commit -m "Add AWS SIEM architecture and detection PNG exports"
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$AUTH"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" push origin HEAD:main
+          echo "PASS: both approved images published."
