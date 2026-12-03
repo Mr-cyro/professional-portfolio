@@ -1,0 +1,1 @@
+Local validation, December 3, 2026. Eight tests passed: duplicate suppression, empty input, failed StopLogging ignored, order independence, MFA-enabled root ignored, three expected findings, two failures below threshold, and five-minute window enforcement. Python standard library only; synthetic events; no AWS deployment.
