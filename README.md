@@ -9,9 +9,12 @@ Maintained by Curtis Mayes.
 | Project | Discipline | Format |
 |---|---|---|
 | [AWS Cloud SIEM: From Logs to Actionable Findings](projects/aws-cloud-siem/README.md) | Cloud security / detection engineering | Reference architecture, Python prototype and local tests |
+| [Security Event Normalization: From Raw Logs to Reliable Detections](projects/security-event-normalization/README.md) | Security data engineering | Reference workflow, Python prototype and local tests |
 
 Each project includes its own scope and validation notes. Proposed cloud architectures and locally tested implementations are identified separately.
 
 ## Explore
 
 Future installments will cover cloud infrastructure, identity, AI/ML, automation, systems and platform engineering, digital forensics, networking, FinOps, technology management and governance.
+
+[Editorial roadmap and publication ledger](editorial-ledger.md)

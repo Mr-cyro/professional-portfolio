@@ -1,0 +1,35 @@
+{
+  "accepted": [
+    {
+      "schema_version": "1",
+      "event_id": "demo-001",
+      "timestamp": "2026-12-04T12:00:00Z",
+      "service": "signin.amazonaws.com",
+      "action": "ConsoleLogin",
+      "outcome": "success"
+    },
+    {
+      "schema_version": "1",
+      "event_id": "demo-002",
+      "timestamp": "2026-12-04T12:01:00Z",
+      "service": "signin.amazonaws.com",
+      "action": "ConsoleLogin",
+      "outcome": "failure"
+    },
+    {
+      "schema_version": "1",
+      "event_id": "demo-003",
+      "timestamp": "2026-12-04T12:02:00Z",
+      "service": "s3.amazonaws.com",
+      "action": "ListBuckets",
+      "outcome": "unknown"
+    }
+  ],
+  "quarantine": [
+    {
+      "record_index": 4,
+      "reason": "invalid_timestamp"
+    }
+  ],
+  "duplicates": 1
+}

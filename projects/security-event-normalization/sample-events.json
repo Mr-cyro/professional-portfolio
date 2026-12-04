@@ -1,0 +1,7 @@
+[
+  {"eventID":"demo-001","eventTime":"2026-12-04T12:00:00Z","eventSource":"signin.amazonaws.com","eventName":"ConsoleLogin","responseElements":{"ConsoleLogin":"Success"}},
+  {"eventID":"demo-002","eventTime":"2026-12-04T07:01:00-05:00","eventSource":"signin.amazonaws.com","eventName":"ConsoleLogin","responseElements":{"ConsoleLogin":"Failure"}},
+  {"eventID":"demo-003","eventTime":"2026-12-04T12:02:00Z","eventSource":"s3.amazonaws.com","eventName":"ListBuckets"},
+  {"eventID":"demo-001","eventTime":"2026-12-04T12:00:00Z","eventSource":"signin.amazonaws.com","eventName":"ConsoleLogin","responseElements":{"ConsoleLogin":"Success"}},
+  {"eventID":"demo-004","eventTime":"not-a-timestamp","eventSource":"s3.amazonaws.com","eventName":"ListBuckets"}
+]

@@ -1,0 +1,14 @@
+# Editorial roadmap and publication ledger
+
+## Cloud Security Engineering (4 installments)
+
+Scope: from SIEM architecture through event data quality, controlled response automation and multi-cloud interoperability. Endpoint: design trade-offs across detection, response and governance. Next connected theme after completion: portable security policy and operational governance.
+
+| Part | Topic | Difficulty | Format / platform | Prerequisite | Validation | Publication |
+|---|---|---|---|---|---|---|
+| 1 | [AWS Cloud SIEM](projects/aws-cloud-siem/README.md) | Intermediate | Reference architecture + Python; AWS | Basic cloud logging | 8 local tests; no cloud deployment | GitHub and [LinkedIn](https://www.linkedin.com/feed/update/urn:li:ugcPost:7534130363892211712), Dec 3, 2026 |
+| 2 | [Security Event Normalization](projects/security-event-normalization/README.md) | Intermediate | Reference workflow + Python; portable / CloudTrail sample | Part 1 concepts, Python basics | 9 local tests; no cloud deployment, Dec 4, 2026 | GitHub publication prepared; LinkedIn verification pending |
+| 3 | From SIEM to SOAR | Advanced | Planned reference architecture and safe orchestration | Parts 1–2 | Planned | Planned |
+| 4 | Multi-cloud security monitoring | Advanced | Planned architecture comparison and governance | Parts 1–3 | Planned | Planned |
+
+Series progression is sequential. No future publication dates or public URLs are asserted before confirmation.

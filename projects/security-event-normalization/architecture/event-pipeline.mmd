@@ -1,0 +1,10 @@
+flowchart LR
+  S[Source events] --> R[(Restricted raw evidence archive)]
+  S --> P[Parse and map allowlisted fields]
+  P --> V[Validate and deduplicate]
+  V -->|Accepted| D[Normalized records: search and detection]
+  V -->|Invalid or conflict| Q[Restricted quarantine]
+  I[Identity and access policies] -. authorize .-> R
+  I -. authorize .-> P
+  I -. authorize .-> Q
+  I -. authorize .-> D
