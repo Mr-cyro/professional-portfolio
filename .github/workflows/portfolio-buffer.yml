@@ -1,0 +1,104 @@
+name: Portfolio Buffer integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/portfolio-buffer.yml'
+      - 'publishing/request.json'
+permissions: {}
+concurrency:
+  group: portfolio-buffer
+  cancel-in-progress: false
+jobs:
+  draft:
+    if: github.repository == 'Mr-cyro/professional-portfolio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Validate payload and create or verify an unscheduled draft
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          COMMIT_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.request, urllib.error, hashlib
+          def stop(message):
+              print(message)
+              sys.exit(1)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect())
+          key = os.environ.get("BUFFER_API_KEY", "")
+          sha = os.environ.get("COMMIT_SHA", "")
+          if not key or not re.fullmatch(r"[a-f0-9]{40}", sha):
+              stop("Missing credential or invalid commit.")
+          base = "https://raw.githubusercontent.com/Mr-cyro/professional-portfolio/" + sha + "/"
+          try:
+              with opener.open(base + "publishing/request.json", timeout=15) as response:
+                  payload = json.loads(response.read(16384))
+          except urllib.error.HTTPError:
+              stop("Request retrieval failed; no mutation performed.")
+          except Exception:
+              stop("Invalid request; no mutation performed.")
+          if not isinstance(payload, dict) or set(payload) != {"text", "images"}:
+              stop("Unexpected request fields.")
+          message, images = payload["text"], payload["images"]
+          if not isinstance(message, str) or not 1 <= len(message) <= 2800 or not isinstance(images, list) or len(images) > 4:
+              stop("Invalid text or image list.")
+          for url in images:
+              if not isinstance(url, str) or not re.fullmatch(r"https://raw\.githubusercontent\.com/(?:Mr-cyro/professional-portfolio/[a-f0-9]{40}/[A-Za-z0-9_./-]+\.(?:png|jpg|jpeg)|github/explore/main/topics/(?:python/python|aws/aws)\.png)", url):
+                  stop("Image not on approved public host/path.")
+              if ".." in url:
+                  stop("Invalid image path.")
+          def gql(query, variables=None):
+              req = urllib.request.Request("https://api.buffer.com", data=json.dumps({"query":query,"variables":variables or {}}).encode(), headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"},method="POST")
+              try:
+                  with opener.open(req,timeout=20) as r:
+                      data=json.load(r)
+              except urllib.error.HTTPError as e:
+                  stop("Buffer HTTP error "+str(e.code))
+              except Exception:
+                  stop("Buffer connection failed; inspect before rerunning.")
+              if data.get("errors") or not isinstance(data.get("data"),dict):
+                  stop("Buffer rejected request; inspect API schema/permissions.")
+              return data["data"]
+          try:
+              orgs=gql("query { account { organizations { id } } }")["account"]["organizations"]
+              if len(orgs)!=1: stop("Expected exactly one organization.")
+              org=orgs[0]["id"]
+              channels=gql("""query Channels($org: OrganizationId!) { channels(input:{organizationId:$org}) { id service type isDisconnected isLocked } }""",{"org":org})["channels"]
+              targets=[c for c in channels if c["service"]=="linkedin" and c["type"]=="profile" and not c["isDisconnected"] and not c["isLocked"]]
+              if len(targets)!=1: stop("Expected exactly one eligible LinkedIn profile.")
+              channel=targets[0]["id"]
+              after=None
+              matches=[]
+              for _ in range(5):
+                  page=gql("""query Existing($org: OrganizationId!, $channel: ChannelId!, $after: String) { posts(first:100,after:$after,input:{organizationId:$org,filter:{channelIds:[$channel]}}) { edges { node { id text status assets { id mimeType } } } pageInfo { hasNextPage endCursor } } }""",{"org":org,"channel":channel,"after":after})["posts"]
+                  matches.extend(e["node"] for e in page["edges"] if e["node"]["text"]==message)
+                  if not page["pageInfo"]["hasNextPage"]: break
+                  after=page["pageInfo"]["endCursor"]
+                  if not after: stop("Invalid cursor.")
+              else: stop("Duplicate check exceeded limit.")
+              if len(matches)>1: stop("Multiple matching posts; inspect manually.")
+              if matches:
+                  post=matches[0]
+              else:
+                  result=gql("""mutation Draft($input: CreatePostInput!) { createPost(input:$input) { ... on PostActionSuccess { post { id text status assets { id mimeType } } } ... on MutationError { __typename } } }""",{"input":{"channelId":channel,"text":message,"schedulingType":"automatic","mode":"addToQueue","saveToDraft":True,"assets":[{"image":{"url":u}} for u in images],"aiAssisted":True}})
+                  post=result["createPost"].get("post") or {}
+              if post.get("status")!="draft" or post.get("text")!=message or len(post.get("assets") or [])!=len(images):
+                  stop("Expected matching unscheduled draft and attachment count; inspect manually.")
+              if not all((a.get("mimeType") or "").startswith("image/") for a in post.get("assets",[])):
+                  stop("Unexpected asset type.")
+              # Verify the edit operation safely, without changing draft status or scheduling.
+              result=gql("""mutation VerifyEdit($input: EditPostInput!) { editPost(input:$input) { ... on PostActionSuccess { post { id text status assets { id mimeType } } } ... on MutationError { __typename } } }""",{"input":{"id":post["id"],"text":message,"saveToDraft":True,"aiAssisted":True}})
+              verified=result["editPost"].get("post") or {}
+              if verified.get("id")!=post["id"] or verified.get("status")!="draft" or verified.get("text")!=message or len(verified.get("assets") or [])!=len(images):
+                  stop("Draft edit verification failed; inspect before rerunning.")
+              print("PASS: variable text and image payload, exact channel, duplicate check, draft creation and draft edit verified.")
+              print("PASS: no publishing or scheduling requested.")
+          except (KeyError,TypeError,ValueError):
+              stop("Unexpected response; inspect Buffer before rerunning.")
+          PY
