@@ -1,0 +1,50 @@
+[
+  {
+    "alert_id": "LAB-001",
+    "kind": "identity",
+    "severity": "high",
+    "status": "analyst_review",
+    "proposed_steps": [
+      "preserve_reference",
+      "open_case",
+      "assign_owner"
+    ],
+    "external_actions": 0
+  },
+  {
+    "alert_id": "LAB-002",
+    "kind": "endpoint",
+    "severity": "low",
+    "status": "triage_planned",
+    "proposed_steps": [
+      "preserve_reference",
+      "open_case",
+      "assign_owner"
+    ],
+    "external_actions": 0
+  },
+  {
+    "alert_id": "LAB-001",
+    "status": "duplicate"
+  },
+  {
+    "alert_id": "LAB-001",
+    "status": "conflict_review"
+  },
+  {
+    "alert_id": "LAB-003",
+    "kind": "network",
+    "severity": "medium",
+    "status": "triage_planned",
+    "proposed_steps": [
+      "preserve_reference",
+      "open_case",
+      "assign_owner"
+    ],
+    "external_actions": 0
+  },
+  {
+    "status": "quarantined",
+    "reason": "invalid schema"
+  }
+]
