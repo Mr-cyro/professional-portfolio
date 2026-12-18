@@ -11,6 +11,7 @@ Maintained by Curtis Mayes.
 | [AWS Cloud SIEM: From Logs to Actionable Findings](projects/aws-cloud-siem/README.md) | Cloud security / detection engineering | Reference architecture, Python prototype and local tests |
 | [Security Event Normalization: From Raw Logs to Reliable Detections](projects/security-event-normalization/README.md) | Security data engineering | Reference workflow, Python prototype and local tests |
 | [From SIEM to SOAR: Engineering Controlled Incident Response Automation](projects/siem-to-soar/README.md) | Security orchestration / incident response | Reference workflow, JavaScript planner and tabletop report |
+| [Multi-Cloud Security Monitoring: AWS, Azure and Google Cloud](projects/multi-cloud-security-monitoring/README.md) | Cloud security architecture / governance | Reference architecture, decision record and tabletop review |
 
 Each project includes its own scope and validation notes. Proposed cloud architectures and locally tested implementations are identified separately.
 

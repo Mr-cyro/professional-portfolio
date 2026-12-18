@@ -83,6 +83,6 @@ Candidate production measures: median and 95th-percentile time from alert arriva
 - [Microsoft Sentinel playbook authentication](https://learn.microsoft.com/en-us/azure/sentinel/automation/authenticate-playbooks-to-sentinel)
 - [AWS Automated Security Response](https://docs.aws.amazon.com/solutions/automated-security-response-on-aws/)
 
-Next planned installment: multi-cloud security monitoring. See the series roadmap for verified publication status.
+Next installment: [Multi-Cloud Security Monitoring](../multi-cloud-security-monitoring/README.md). See the series roadmap for verified publication status.
 
 Original reference materials. No third-party assets or dependencies are redistributed. Portfolio maintainer: Curtis Mayes. No separate license is asserted here; consult the repository's license status before reuse.
