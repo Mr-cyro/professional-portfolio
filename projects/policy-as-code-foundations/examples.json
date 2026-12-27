@@ -1,0 +1,8 @@
+[
+  {"case":"A","input":{"environment":"production","resource_type":"object-storage","encrypted":true,"owner":"example-team"},"expected":"allow"},
+  {"case":"B","input":{"environment":"production","resource_type":"object-storage","encrypted":false,"owner":"example-team"},"expected":"deny"},
+  {"case":"C","input":{"environment":"production","resource_type":"object-storage","encrypted":true,"owner":""},"expected":"deny"},
+  {"case":"D","input":{"environment":"production","resource_type":"object-storage","owner":"example-team"},"expected":"deny"},
+  {"case":"E","input":{"environment":"development","resource_type":"object-storage","encrypted":false,"owner":"example-team"},"expected":"not_applicable"},
+  {"case":"F","input":{"environment":"production","resource_type":"object-storage","encrypted":"true","owner":"example-team"},"expected":"deny"}
+]

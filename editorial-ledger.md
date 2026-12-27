@@ -12,3 +12,14 @@ Scope: from SIEM architecture through event data quality, controlled response au
 | 4 | [Multi-Cloud Security Monitoring](projects/multi-cloud-security-monitoring/README.md) | Advanced | Reference architecture and governance; AWS, Azure, Google Cloud | Parts 1–3 | Official source review; local PNG render and full-size/mobile visual inspection; no cloud deployment | GitHub and [LinkedIn](https://www.linkedin.com/feed/update/urn:li:share:7539789991372169216), Dec 18, 2026; sent status and one image verified |
 
 Series progression is sequential. No future publication dates or public URLs are asserted before confirmation.
+
+## Policy as Code and Continuous Governance (4 installments)
+
+Scope: requirements to versioned policy, practical validation, enforcement in delivery systems and continuous evidence and exceptions. Progression from foundational to advanced; no unverified deployment claims.
+
+| Part | Topic | Difficulty | Format / platform | Prerequisite | Validation | Publication |
+|---|---|---|---|---|---|---|
+| 1 | [Policy as Code: From Written Requirements to Enforceable Controls](projects/policy-as-code-foundations/README.md) | Foundational | Vendor-neutral reference guide and diagram | None beyond basic security concepts | Official source review; JSON and SVG parse; PNG full/mobile review; no runtime or deployment | GitHub, Dec 26, 2026 (Dec 25 slot); LinkedIn pending verification |
+| 2 | Open Policy Agent and Rego: Practical Policy Validation | Intermediate | OPA / Rego lab | Part 1 | Planned | Planned |
+| 3 | Automated Security Guardrails in CI/CD and Kubernetes | Advanced | CI/CD and Kubernetes lab | Parts 1–2 | Planned | Planned |
+| 4 | Continuous Compliance, Audit Evidence and Exception Management | Advanced | Reference architecture / evidence and governance | Parts 1–3 | Planned | Planned |
