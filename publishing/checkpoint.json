@@ -4,7 +4,7 @@
   "series": "Policy as Code and Continuous Governance",
   "part": 1,
   "project_path": "projects/policy-as-code-foundations/README.md",
-  "stage": "release_accepted",
+  "stage": "sent_verified",
   "status": "in_progress",
   "attempts": {
     "primary": 1,
@@ -20,7 +20,12 @@
     "request_commit": "7efe97736131ddd947dcf7d204bb0375c26c63b8",
     "draft_run": 52052972974,
     "release_commit": "f23dd74d00cd17b06c6d052aa29f9a781934d3e2",
-    "release_run": 52053028836
+    "release_run": 52053028836,
+    "verify_commit": "71a7dab249df714c7b351b5642195d2684196e20",
+    "verify_run": 52053072395,
+    "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7542799331762905088",
+    "image_count": 1,
+    "published_at_utc": "2026-12-27T03:51:43Z"
   },
   "blocker": null
 }
