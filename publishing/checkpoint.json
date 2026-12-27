@@ -4,7 +4,7 @@
   "series": "Policy as Code and Continuous Governance",
   "part": 1,
   "project_path": "projects/policy-as-code-foundations/README.md",
-  "stage": "selected",
+  "stage": "researched",
   "status": "in_progress",
   "attempts": {
     "primary": 1,
@@ -12,6 +12,8 @@
     "manual": 1
   },
   "lease_until_utc": "2026-12-27T04:05:00Z",
-  "evidence": {},
+  "evidence": {
+    "research": "Official OPA policy language/testing and NIST OSCAL documentation reviewed"
+  },
   "blocker": null
 }
