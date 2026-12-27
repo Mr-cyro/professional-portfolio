@@ -19,7 +19,7 @@ Scope: requirements to versioned policy, practical validation, enforcement in de
 
 | Part | Topic | Difficulty | Format / platform | Prerequisite | Validation | Publication |
 |---|---|---|---|---|---|---|
-| 1 | [Policy as Code: From Written Requirements to Enforceable Controls](projects/policy-as-code-foundations/README.md) | Foundational | Vendor-neutral reference guide and diagram | None beyond basic security concepts | Official source review; JSON and SVG parse; PNG full/mobile review; no runtime or deployment | GitHub, Dec 26, 2026 (Dec 25 slot); LinkedIn pending verification |
+| 1 | [Policy as Code: From Written Requirements to Enforceable Controls](projects/policy-as-code-foundations/README.md) | Foundational | Vendor-neutral reference guide and diagram | None beyond basic security concepts | Official source review; JSON and SVG parse; PNG full/mobile review; no runtime or deployment | GitHub and [LinkedIn](https://www.linkedin.com/feed/update/urn:li:share:7542799331762905088), Dec 26, 2026 (Dec 25 slot); sent status and one image verified |
 | 2 | Open Policy Agent and Rego: Practical Policy Validation | Intermediate | OPA / Rego lab | Part 1 | Planned | Planned |
 | 3 | Automated Security Guardrails in CI/CD and Kubernetes | Advanced | CI/CD and Kubernetes lab | Parts 1–2 | Planned | Planned |
 | 4 | Continuous Compliance, Audit Evidence and Exception Management | Advanced | Reference architecture / evidence and governance | Parts 1–3 | Planned | Planned |
