@@ -25,8 +25,9 @@
     "verify_run": 52053072395,
     "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7542799331762905088",
     "image_count": 1,
-    "published_at_utc": "2026-12-27T03:51:43Z",
-    "ledger_commit": "266ce29eae36f1172d64b0c905323abb8d248905"
+    "ledger_commit": "266ce29eae36f1172d64b0c905323abb8d248905",
+    "delivery_verified_at_utc": "2026-12-27T03:51:43Z",
+    "image_url": "https://raw.githubusercontent.com/Mr-cyro/professional-portfolio/1980240aeeb2d33bcc76519c0231fc4b8676c0f6/projects/policy-as-code-foundations/architecture/policy-lifecycle.png"
   },
   "blocker": null
 }
