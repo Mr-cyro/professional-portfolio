@@ -4,7 +4,7 @@
   "series": "Policy as Code and Continuous Governance",
   "part": 2,
   "project_path": "projects/opa-rego-validation/README.md",
-  "stage": "draft_verified",
+  "stage": "release_accepted",
   "status": "in_progress",
   "attempts": {
     "primary": 1,
@@ -21,7 +21,9 @@
     "github_url": "https://github.com/Mr-cyro/professional-portfolio/blob/main/projects/opa-rego-validation/README.md",
     "image_url": "https://raw.githubusercontent.com/Mr-cyro/professional-portfolio/4d07b067dbbc18b8a416e482eda76b83232caae6/projects/opa-rego-validation/architecture/decision-sequence.png",
     "request_commit": "c03835e0b8dd6625dc2e075e0e6efbded38ba09b",
-    "draft_run": 53281524582
+    "draft_run": 53281524582,
+    "release_commit": "4752b2d94692253b3514a83685a21097417136fa",
+    "release_run": 53281566997
   },
   "blocker": null
 }
