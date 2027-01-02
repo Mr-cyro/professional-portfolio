@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+<rect width="1600" height="1050" fill="#fff"/>
+<rect width="1600" height="14" fill="#15384c"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#18364d">
+<text x="64" y="90" font-size="51" font-weight="700">Policy evaluation ≠ enforcement</text>
+<text x="64" y="137" font-size="27" fill="#456377">OPA and Rego • Practical policy validation • Part 2 of 4</text>
+<rect x="62" y="165" width="1476" height="758" rx="20" fill="#f5f8fa" stroke="#a8bdc8" stroke-width="2"/>
+<text x="92" y="198" font-size="22" font-weight="700" fill="#28536a">LOCAL REFERENCE WALKTHROUGH — SYNTHETIC INPUT</text>
+<!-- participant headers -->
+<g stroke="#28536a" stroke-width="4" fill="none">
+<path d="M180 225 h55 v62 h-55z M190 240 h34 M190 252 h34 M190 264 h24"/>
+<rect x="563" y="225" width="68" height="62" rx="7"/><path d="M578 245 l10 10 26 -25 M578 264 h36"/>
+<path d="M1003 229 l-22 27 22 27 M1051 229 l22 27 -22 27 M1035 224 l-19 64"/>
+<ellipse cx="1397" cy="238" rx="34" ry="12"/><path d="M1363 238 v40 c0 16 68 16 68 0 v-40 M1363 256 c0 16 68 16 68 0"/>
+</g>
+<g text-anchor="middle" font-size="28" font-weight="700">
+<text x="207" y="326">Candidate JSON</text><text x="597" y="326">Build gate</text><text x="1027" y="326">OPA / Rego</text><text x="1397" y="326">Evidence</text>
+</g>
+<g text-anchor="middle" font-size="21" fill="#456377"><text x="207" y="352">Proposed configuration</text><text x="597" y="352">Enforcement point</text><text x="1027" y="352">Decision point</text><text x="1397" y="352">Review record</text></g>
+<g stroke="#a5b6c2" stroke-width="2" stroke-dasharray="8 8"><path d="M207 373 V870 M597 373 V870 M1027 373 V870 M1397 373 V870"/></g>
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0 0 L9 4 L0 8z" fill="#37586b"/></marker><marker id="green" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto"><path d="M0 0 L9 4 L0 8z" fill="#287a4a"/></marker></defs>
+<g stroke="#37586b" stroke-width="3" marker-end="url(#arrow)" fill="none"><path d="M207 424 H597"/><path d="M597 503 H1027"/><path d="M1027 655 H597" stroke-dasharray="10 7"/><path d="M597 844 H1397"/></g>
+<g font-size="24" text-anchor="middle"><text x="402" y="411">1 · Submit record</text><text x="812" y="490">2 · Query approved rule</text><text x="812" y="642">4 · Return true / false</text><text x="997" y="829">6 · Record result + gate outcome</text></g>
+<rect x="918" y="531" width="218" height="84" rx="8" fill="#e0eef3" stroke="#28536a" stroke-width="2"/>
+<text x="1027" y="560" font-size="26" font-weight="700" text-anchor="middle">3 · Evaluate</text><text x="1027" y="590" font-size="24" text-anchor="middle">Rego + input</text>
+<rect x="417" y="692" width="360" height="104" rx="10" fill="#fff" stroke="#a8bdc8" stroke-width="2"/>
+<text x="597" y="720" font-size="22" text-anchor="middle" font-weight="700">5 · Gate handles result</text>
+<text x="438" y="751" font-size="21" font-weight="700" fill="#287a4a">TRUE → proceed</text>
+<text x="438" y="778" font-size="21" font-weight="700" fill="#a13f35">FALSE / ERROR → stop</text>
+<g font-size="22" fill="#456377"><text x="64" y="974">Solid arrow: request / evidence</text><text x="540" y="974">Dashed arrow: decision response</text></g>
+<text x="1536" y="1013" font-size="22" text-anchor="end" font-weight="700" fill="#28536a">A decision is not proof of deployed state.</text>
+</g>
+</svg>

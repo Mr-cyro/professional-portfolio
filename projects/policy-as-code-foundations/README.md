@@ -83,3 +83,5 @@ Official technical references reviewed December 26, 2026:
 - [NIST OSCAL overview](https://pages.nist.gov/OSCAL/)
 
 Original educational reference guide and synthetic cases; no cloud deployment, policy engine execution, or regulatory attestation. The original vector figure was rendered to PNG and inspected at full and mobile-feed sizes. No third-party imagery or vendor logos are used in the vendor-neutral lifecycle.
+
+[Continue to Part 2: Open Policy Agent and Rego](../opa-rego-validation/README.md).
