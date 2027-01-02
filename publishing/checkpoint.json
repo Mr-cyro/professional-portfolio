@@ -4,7 +4,7 @@
   "series": "Policy as Code and Continuous Governance",
   "part": 2,
   "project_path": "projects/opa-rego-validation/README.md",
-  "stage": "selected",
+  "stage": "researched",
   "status": "in_progress",
   "attempts": {
     "primary": 1,
@@ -14,7 +14,8 @@
   "lease_until_utc": "2027-01-02T10:19:57.747Z",
   "evidence": {
     "previous_slot": "2026-12-25",
-    "previous_checkpoint_commit": "ee303e125acce1de317aae163890f1abe263a2fb"
+    "previous_checkpoint_commit": "ee303e125acce1de317aae163890f1abe263a2fb",
+    "research": "Official OPA policy language, policy testing, CLI and management architecture reviewed."
   },
   "blocker": null
 }
