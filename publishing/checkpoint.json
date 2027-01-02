@@ -1,33 +1,20 @@
 {
   "schema_version": 1,
-  "slot": "2026-12-25",
+  "slot": "2027-01-01",
   "series": "Policy as Code and Continuous Governance",
-  "part": 1,
-  "project_path": "projects/policy-as-code-foundations/README.md",
-  "stage": "complete",
-  "status": "complete",
+  "part": 2,
+  "project_path": "projects/opa-rego-validation/README.md",
+  "stage": "selected",
+  "status": "in_progress",
   "attempts": {
     "primary": 1,
-    "recovery": 0,
+    "recovery": 2,
     "manual": 1
   },
-  "lease_until_utc": null,
+  "lease_until_utc": "2027-01-02T10:19:57.747Z",
   "evidence": {
-    "research": "Official OPA policy language/testing and NIST OSCAL documentation reviewed",
-    "validation": "JSON parsed; SVG parsed; PNG decoded (1600×1160), no metadata; basic credential scan; visually inspected at full size and mobile thumbnail. Reference guide only, no deployed or executed policy claims.",
-    "project_commit": "1980240aeeb2d33bcc76519c0231fc4b8676c0f6",
-    "github_url": "https://github.com/Mr-cyro/professional-portfolio/blob/main/projects/policy-as-code-foundations/README.md",
-    "request_commit": "7efe97736131ddd947dcf7d204bb0375c26c63b8",
-    "draft_run": 52052972974,
-    "release_commit": "f23dd74d00cd17b06c6d052aa29f9a781934d3e2",
-    "release_run": 52053028836,
-    "verify_commit": "71a7dab249df714c7b351b5642195d2684196e20",
-    "verify_run": 52053072395,
-    "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7542799331762905088",
-    "image_count": 1,
-    "ledger_commit": "266ce29eae36f1172d64b0c905323abb8d248905",
-    "delivery_verified_at_utc": "2026-12-27T03:51:43Z",
-    "image_url": "https://raw.githubusercontent.com/Mr-cyro/professional-portfolio/1980240aeeb2d33bcc76519c0231fc4b8676c0f6/projects/policy-as-code-foundations/architecture/policy-lifecycle.png"
+    "previous_slot": "2026-12-25",
+    "previous_checkpoint_commit": "ee303e125acce1de317aae163890f1abe263a2fb"
   },
   "blocker": null
 }
