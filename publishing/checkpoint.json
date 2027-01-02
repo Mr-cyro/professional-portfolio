@@ -4,7 +4,7 @@
   "series": "Policy as Code and Continuous Governance",
   "part": 2,
   "project_path": "projects/opa-rego-validation/README.md",
-  "stage": "researched",
+  "stage": "validated",
   "status": "in_progress",
   "attempts": {
     "primary": 1,
@@ -15,7 +15,8 @@
   "evidence": {
     "previous_slot": "2026-12-25",
     "previous_checkpoint_commit": "ee303e125acce1de317aae163890f1abe263a2fb",
-    "research": "Official OPA policy language, policy testing, CLI and management architecture reviewed."
+    "research": "Official OPA policy language, policy testing, CLI and management architecture reviewed.",
+    "validation": "Official documentation reviewed; two JSON fixtures parsed; SVG XML and PNG decode checked, no PNG metadata; credential pattern and manual content review; full-size and 400px thumbnail inspected. Reference walkthrough and Rego test examples only; no OPA execution."
   },
   "blocker": null
 }
