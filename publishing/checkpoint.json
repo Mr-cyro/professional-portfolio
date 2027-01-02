@@ -4,14 +4,14 @@
   "series": "Policy as Code and Continuous Governance",
   "part": 2,
   "project_path": "projects/opa-rego-validation/README.md",
-  "stage": "sent_verified",
-  "status": "in_progress",
+  "stage": "complete",
+  "status": "complete",
   "attempts": {
     "primary": 1,
     "recovery": 2,
     "manual": 1
   },
-  "lease_until_utc": "2027-01-02T10:19:57.747Z",
+  "lease_until_utc": null,
   "evidence": {
     "previous_slot": "2026-12-25",
     "previous_checkpoint_commit": "ee303e125acce1de317aae163890f1abe263a2fb",
@@ -28,7 +28,8 @@
     "verify_run": 53281605594,
     "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:share:7545066172677804032",
     "image_count": 1,
-    "delivery_verified_at_utc": "2027-01-02T09:59:19.9682131Z"
+    "delivery_verified_at_utc": "2027-01-02T09:59:19.9682131Z",
+    "ledger_commit": "020e6c9700a3073a1313612b74a10ac0a906c97b"
   },
   "blocker": null
 }
